@@ -34,6 +34,8 @@ export interface RenderExecutionDependencies {
   checkResolution: ResolutionPreflight;
 }
 
+// Exported only through render.ts so command tests can lock the user-facing guidance.
+// fallow-ignore-next-line unused-export
 export function renderLintContinuationHint(strictErrors: boolean): string {
   return strictErrors
     ? "  Continuing render despite lint warnings. Use --strict-all to block warnings."
