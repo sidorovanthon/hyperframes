@@ -92,6 +92,10 @@ const REGISTRY = {
     // Lower-level local LUT generation/freezing path handled by resolve.mjs.
     A("cube_lut.local", { search: async () => null, generate: async () => null }),
   ],
+  // Ingest-only today: `resolve --from clip.mp4 --type video` freezes an
+  // already-created video into the manifest. Generation is handled by the
+  // separate videogen/HeyGen operation paths documented in operations.md.
+  video: [],
 };
 
 function listFor(type) {

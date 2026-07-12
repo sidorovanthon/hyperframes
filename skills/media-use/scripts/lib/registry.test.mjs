@@ -6,7 +6,18 @@ import { getProviders, getProvider, listTypes, runProviders, runCapability } fro
 
 test("listTypes exposes the v2 media types", () => {
   const types = listTypes();
-  for (const t of ["bgm", "sfx", "image", "icon", "logo", "voice", "brand", "grade", "lut"]) {
+  for (const t of [
+    "bgm",
+    "sfx",
+    "image",
+    "icon",
+    "logo",
+    "voice",
+    "brand",
+    "grade",
+    "lut",
+    "video",
+  ]) {
     assert.ok(types.includes(t), `missing type: ${t}`);
   }
 });

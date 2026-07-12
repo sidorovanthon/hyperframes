@@ -640,6 +640,21 @@ test("--from rejects invalid lut cube without registering or leaving a frozen fi
   cleanup();
 });
 
+test("--from accepts video files documented by operations guidance", () => {
+  setup();
+  const source = join(tmp, "clip.mp4");
+  writeFileSync(source, "test-video-bytes");
+
+  const out = runResolve(["--from", source, "--type", "video", "--project", tmp, "--json"]);
+  const parsed = JSON.parse(out.trim());
+
+  assert.equal(parsed.type, "video");
+  assert.equal(parsed.path, ".media/video/video_001.mp4");
+  assert.equal(readManifest(tmp)[0].type, "video");
+  assert.equal(existsSync(join(tmp, parsed.path)), true);
+  cleanup();
+});
+
 test("grade miss exits explicitly with no partial file", () => {
   setup();
   const missIntent = `zqxv imaginary neutron ${process.pid}`;
